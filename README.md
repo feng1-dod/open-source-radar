@@ -2,7 +2,27 @@
 
 一个**零依赖、纯静态**的 GitHub 开源项目看板：把 207 个精选仓库按 12 个分类整理好，提供**总星榜 / 月星榜 / 周星榜 / 天星榜**，每个项目都配有中文导读、核心亮点、适合人群与上手提示，解决 GitHub 英文界面不好用、优质项目难发现的问题。
 
-> 直接双击打开 `index.html` 即可使用，不需要安装依赖，也不需要启动服务器（`file://` 协议完全可用）。
+> 在线看板（每天 06:00 自动刷新）：**<https://feng1-dod.github.io/open-source-radar/>**
+> GitHub 仓库：<https://github.com/feng1-dod/open-source-radar>
+>
+> 也可以直接双击本地 `index.html` 使用，不需要安装依赖，也不需要启动服务器（`file://` 协议完全可用；本地版是快照，需要手动 `npm run refresh` 才会更新）。
+
+---
+
+## 在线访问与自动更新
+
+- **在线看板**：<https://feng1-dod.github.io/open-source-radar/>
+- **GitHub 仓库**：<https://github.com/feng1-dod/open-source-radar>
+- **自动刷新**：仓库内置 GitHub Actions 工作流 [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml)，**每天北京时间 06:00**（UTC 22:00）自动执行：
+  1. 通过 GitHub API 刷新 207 个项目的 Star / Fork 等元数据；
+  2. 重新抓取 GitHub Trending 全语言 + 25 种语言页面（日 / 周 / 月）；
+  3. 重新生成 `data/repos.json` 与 `assets/data.js`；
+  4. 若数据有变化，自动以 `github-actions[bot]` 提交到 `main`；
+  5. 将 `index.html` 与 `assets/` 部署到 GitHub Pages。
+- **立即刷新**：打开仓库 **Actions** → 选择「每日刷新榜单并部署 Pages」→ 点击 **Run workflow**，约 2 分钟后线上页面即更新。
+- **查看运行记录**：<https://github.com/feng1-dod/open-source-radar/actions/workflows/refresh.yml>
+
+> 说明：打开在线链接时读取的是最近一次定时任务生成的快照，不会在打开瞬间实时请求 GitHub；每次定时任务完成后刷新页面即可看到最新数据。工作流使用仓库自带的 `GITHUB_TOKEN`，无需在仓库中配置任何密钥。
 
 ---
 
@@ -88,7 +108,8 @@
 
 ### 1. 直接查看
 
-双击 `index.html`，或把它部署到任意静态托管（GitHub Pages、对象存储、内网 Nginx 等）即可。没有构建步骤、没有外部 CDN、没有第三方脚本。
+- **在线版（推荐）**：直接访问 <https://feng1-dod.github.io/open-source-radar/>，每天自动更新，无需任何操作。
+- **本地版**：双击 `index.html`，或把它部署到任意静态托管（对象存储、内网 Nginx 等）。没有构建步骤、没有外部 CDN、没有第三方脚本。
 
 ### 2. 修改导读文案
 
