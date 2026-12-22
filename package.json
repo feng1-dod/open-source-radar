@@ -1,0 +1,17 @@
+{
+  "name": "open-source-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "开源雷达：GitHub 开源神器中文看板，含 12 大分类、总星/月星/周星/天星榜与全中文导读，零依赖静态站点。",
+  "scripts": {
+    "build": "node scripts/build-data.mjs",
+    "refresh": "node scripts/refresh.mjs",
+    "refresh:meta": "node scripts/refresh-meta.mjs",
+    "refresh:trending": "node scripts/harvest-trending.mjs --force && node scripts/parse-trending.mjs",
+    "check": "node --check assets/app.js && node --check scripts/build-data.mjs && node --check scripts/refresh.mjs && node --check scripts/refresh-meta.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
